@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ফ্রি ওয়েব বিডি | ফ্রি ওয়েবসাইটের আবেদন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1b2a;--gold:#e3c07a;--gold2:#b8924a;--glass:rgba(255,255,255,.10);--glass-b:rgba(255,255,255,.28);--txt:#f4f1ea;--mut:rgba(244,241,234,.72)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',sans-serif;color:var(--txt);background:var(--ink);line-height:1.7;min-height:100vh;padding-bottom:120px;padding-top:env(safe-area-inset-top,0)}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1}
+.o1{width:380px;height:380px;background:#2f6fb5;top:-100px;left:-80px}
+.o2{width:340px;height:340px;background:#b8924a;top:35%;right:-120px}
+.o3{width:420px;height:420px;background:#5b3a8c;bottom:-140px;left:10%}
+.glass{background:var(--glass);border:1px solid var(--glass-b);border-radius:24px;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+main{max-width:860px;margin:0 auto;padding:0 18px}
+section{padding:36px 0}
+h1,h2,h3{font-family:'Noto Serif Bengali',serif;line-height:1.35}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:8px 8px 8px 20px;border-radius:99px}
+.top span{color:var(--mut);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero{padding:70px 26px 54px;text-align:center;margin-top:12px}
+.hero h1{font-size:clamp(28px,6vw,46px);margin-bottom:14px}
+.hero p{color:var(--mut);max-width:560px;margin:0 auto 26px;font-size:18px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.badge{padding:8px 18px;border-radius:99px;background:rgba(227,192,122,.14);border:1px solid rgba(227,192,122,.5);color:var(--gold);font-weight:500}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 17px 'Hind Siliguri',sans-serif;color:#2a1d05;text-decoration:none;padding:14px 34px;border-radius:99px;background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 8px 24px rgba(184,146,74,.4);transition:transform .15s}
+.btn.sm{padding:8px 20px;font-size:15px;box-shadow:none}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:wait}
+.ghost{border:1px solid var(--glass-b);background:rgba(255,255,255,.1);color:var(--txt);font:500 15px 'Hind Siliguri';padding:8px 18px;border-radius:99px;cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{padding:24px}
+.step h3{font-size:19px;margin-bottom:6px;color:var(--gold)}
+.step p{color:var(--mut)}
+.sec-title{font-size:28px;margin-bottom:18px;text-align:center}
+form,.pad{padding:28px}
+label{display:block;font-weight:500;margin:18px 0 6px}
+label small{color:var(--mut);font-weight:400}
+input,select,textarea{width:100%;font:400 16px 'Hind Siliguri',sans-serif;color:var(--txt);padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);outline:none}
+select option{color:#111}
+textarea{min-height:140px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(244,241,234,.5)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,192,122,.25)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.drop{border:1.5px dashed rgba(255,255,255,.4);border-radius:16px;padding:22px;text-align:center;cursor:pointer;color:var(--mut)}
+.drop:hover{border-color:var(--gold)}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.thumb{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;border:1px solid var(--glass-b)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
+.voice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rec{border:1px solid var(--glass-b);background:rgba(255,255,255,.1);color:var(--txt);font:500 16px 'Hind Siliguri';padding:11px 20px;border-radius:99px;cursor:pointer}
+.rec.on{background:#b3261e;border-color:#ff8a80;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,138,128,.25)}}
+audio{height:40px;max-width:100%}
+.msg{margin-top:16px;padding:14px;border-radius:14px;display:none;text-align:center}
+.msg.ok{display:block;background:rgba(80,200,120,.18);border:1px solid rgba(80,200,120,.6)}
+.msg.err{display:block;background:rgba(255,100,100,.18);border:1px solid rgba(255,120,120,.6)}
+footer{text-align:center;color:var(--mut);padding:30px 0}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:4px;padding:7px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.dock a{color:var(--txt);text-decoration:none;font-weight:500;padding:10px 18px;border-radius:99px;transition:all .3s;white-space:nowrap;font-size:15px}
+.dock a.active{background:rgba(255,255,255,.2);color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+@media(max-width:420px){.dock a{padding:9px 12px;font-size:14px}}
+/* লগইন মডাল */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,10,20,.6);backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.modal .glass{width:100%;max-width:400px;padding:26px;background:rgba(27,47,74,.55)}
+.tabs{display:flex;gap:6px;margin-bottom:6px}
+.tabs button{flex:1}
+.tabs .on{background:rgba(255,255,255,.22);color:var(--gold)}
+/* অ্যাডমিন */
+.req{padding:20px;margin-bottom:14px}
+.req h3{font-size:18px;color:var(--gold)}
+.req p{color:var(--mut);margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.req .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.req select{width:auto;padding:8px 12px}
+.req .thumbs img{cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<!-- ================= কাস্টমার সাইট ================= -->
+<main id="site">
+  <div class="glass top"><div style="display:flex;flex-direction:column;min-width:0;line-height:1.4"><b style="font-family:'Noto Serif Bengali',serif;color:var(--gold);font-size:17px">ফ্রি ওয়েব বিডি</b><span id="who">লগইন করা নেই</span></div><button class="btn sm" id="authBtn" type="button">লগইন</button></div>
+
+  <section id="home">
+    <div class="glass hero">
+      <div class="badges"><span class="badge">সম্পূর্ণ ফ্রি</span><span class="badge">২৪ ঘণ্টা থেকে ৩ দিনে ডেলিভারি</span></div>
+      <h1>আপনার স্বপ্নের ওয়েবসাইট, একদম বিনামূল্যে</h1>
+      <p>কেমন ওয়েবসাইট চান লিখে জানান। পছন্দের কোনো সাইট থাকলে তার স্ক্রিনশট দিন, অথবা নিজের কণ্ঠে বুঝিয়ে বলুন। বাকি কাজ আমরা করে দেব।</p>
+      <a class="btn" href="#apply">এখনই আবেদন করুন</a>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 class="sec-title">কীভাবে কাজ করে</h2>
+    <div class="steps">
+      <div class="glass step"><h3>১. আবেদন করুন</h3><p>লগইন করে ফর্মে আপনার চাহিদা লিখুন, স্ক্রিনশট বা ভয়েস মেসেজ যোগ করুন।</p></div>
+      <div class="glass step"><h3>২. ডিজাইন তৈরি</h3><p>আপনার পছন্দের ডিজাইন ও থিম অনুযায়ী আমরা সাইট বানাই।</p></div>
+      <div class="glass step"><h3>৩. ডেলিভারি</h3><p>২৪ ঘণ্টা থেকে ৩ দিনের মধ্যে তৈরি ওয়েবসাইট আপনার হাতে।</p></div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <h2 class="sec-title">ওয়েবসাইটের আবেদন</h2>
+    <form id="f" class="glass" novalidate>
+      <div class="row">
+        <div><label for="name">আপনার নাম *</label><input id="name" required placeholder="পুরো নাম"></div>
+        <div><label for="phone">মোবাইল / হোয়াটসঅ্যাপ *</label><input id="phone" type="tel" required placeholder="01XXXXXXXXX"></div>
+      </div>
+      <label for="email">ইমেইল <small>(ঐচ্ছিক)</small></label>
+      <input id="email" type="email" placeholder="you@example.com">
+
+      <label for="type">কী ধরনের ওয়েবসাইট?</label>
+      <select id="type">
+        <option>ব্যবসা / কোম্পানি</option><option>অনলাইন শপ / ই-কমার্স</option><option>পোর্টফোলিও</option>
+        <option>ব্লগ / নিউজ</option><option>স্কুল / কোচিং</option><option>ট্রাভেল / হোটেল</option><option>অন্যান্য</option>
+      </select>
+
+      <label for="desc">কেমন ওয়েবসাইট চান, বিস্তারিত লিখুন *</label>
+      <textarea id="desc" required placeholder="যেমন: রং কী হবে, কোন কোন পেজ লাগবে, কী কী ফিচার চান..."></textarea>
+
+      <label for="ref">পছন্দের ওয়েবসাইটের লিংক <small>(ঐচ্ছিক)</small></label>
+      <input id="ref" placeholder="https://...">
+
+      <label>পছন্দের ডিজাইনের স্ক্রিনশট <small>(সর্বোচ্চ ৩টি)</small></label>
+      <div class="drop" id="drop">ছবি বেছে নিতে এখানে ট্যাপ করুন</div>
+      <input id="file" type="file" accept="image/*" multiple hidden>
+      <div class="thumbs" id="thumbs"></div>
+
+      <label>ভয়েসে বলুন <small>(ঐচ্ছিক, সর্বোচ্চ ১ মিনিট)</small></label>
+      <div class="voice">
+        <button type="button" class="rec" id="rec">🎙️ রেকর্ড শুরু করুন</button>
+        <audio id="player" controls hidden></audio>
+        <button type="button" class="rec" id="delAudio" hidden>মুছুন</button>
+      </div>
+
+      <div style="text-align:center;margin-top:28px"><button class="btn" id="send" type="submit">আবেদন পাঠান</button></div>
+      <div class="msg" id="msg"></div>
+    </form>
+  </section>
+
+  <section id="contact">
+    <div class="glass" style="padding:26px;text-align:center">
+      <h2 style="font-size:24px;margin-bottom:8px">যোগাযোগ</h2>
+      <p style="color:var(--mut)">ফোন / হোয়াটসঅ্যাপ: 01XXXXXXXXX &nbsp;|&nbsp; ইমেইল: you@example.com</p>
+    </div>
+  </section>
+  <footer>© ফ্রি ওয়েব বিডি</footer>
+</main>
+
+<nav class="dock" id="dock">
+  <a href="#home" class="active">হোম</a><a href="#how">নিয়ম</a><a href="#apply">আবেদন</a><a href="#contact">যোগাযোগ</a>
+</nav>
+
+<!-- ================= অ্যাডমিন প্যানেল (লিংকের শেষে #admin) ================= -->
+<main id="adminView" hidden>
+  <div class="glass top"><span id="adminWho">অ্যাডমিন প্যানেল</span><span><button class="ghost" id="backSite" type="button">সাইটে ফিরুন</button> <button class="ghost" id="adminOut" type="button">লগআউট</button></span></div>
+  <section>
+    <h2 class="sec-title">সব আবেদন <small id="count" style="color:var(--mut);font-size:16px"></small></h2>
+    <div id="list"></div>
+  </section>
+</main>
+
+<!-- ================= লগইন / নতুন একাউন্ট ================= -->
+<div class="modal" id="modal">
+  <div class="glass">
+    <div class="tabs"><button class="ghost on" id="tLogin" type="button">লগইন</button><button class="ghost" id="tSign" type="button">নতুন একাউন্ট</button></div>
+    <form id="af" novalidate style="padding:0">
+      <div id="nameBox" hidden><label for="aName">নাম</label><input id="aName" placeholder="পুরো নাম"></div>
+      <label for="aPhone">মোবাইল নম্বর</label><input id="aPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="username">
+      <label for="aPass">পাসওয়ার্ড <small>(কমপক্ষে ৬ অক্ষর)</small></label><input id="aPass" type="password" autocomplete="current-password">
+      <div style="text-align:center;margin-top:22px"><button class="btn" id="aGo" type="submit">লগইন</button> <button class="ghost" id="aClose" type="button">বাতিল</button></div>
+      <div class="msg" id="aMsg"></div>
+    </form>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ===== ধাপ ১: Firebase config বসান ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyAVOqoDcRlzKzba7e5yGbanzuxq2QWdDgY",
+  authDomain: "free-web-2750e.firebaseapp.com",
+  projectId: "free-web-2750e",
+  storageBucket: "free-web-2750e.firebasestorage.app",
+  messagingSenderId: "605000576680",
+  appId: "1:605000576680:web:0c342f5bc496956dbfdc9d"
+};
+/* ===== ধাপ ২: আপনার অ্যাডমিন ফোন নম্বর (এই নম্বর দিয়ে সাইনআপ করলেই অ্যাডমিন) ===== */
+const ADMIN_PHONE = "01797003025";
+
+/* ===== ধাপ ৩: Firestore Rules (Firebase Console > Firestore > Rules) =====
+rules_version = '2';
+service cloud.firestore { match /databases/{d}/documents {
+  match /websiteRequests/{id} {
+    allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+    allow read: if request.auth != null && (resource.data.uid == request.auth.uid || request.auth.token.email == '01797003025@phone.local');
+    allow update, delete: if request.auth != null && request.auth.token.email == '01797003025@phone.local';
+  }
+}}
+*/
+
+const $ = id => document.getElementById(id);
+const ready = !!firebaseConfig.projectId;
+let auth, db, user = null, unsub = null;
+if (ready) { firebase.initializeApp(firebaseConfig); auth = firebase.auth(); db = firebase.firestore(); }
+const toEmail = p => p.replace(/\D/g, '') + '@phone.local';
+const isAdmin = () => user && user.email === toEmail(ADMIN_PHONE);
+const show = (el, t, c) => { el.className = 'msg ' + c; el.textContent = t; };
+
+/* ---------- লগইন ---------- */
+let mode = 'login';
+function setMode(m){
+  mode = m;
+  $('tLogin').classList.toggle('on', m === 'login'); $('tSign').classList.toggle('on', m === 'sign');
+  $('nameBox').hidden = m === 'login'; $('aGo').textContent = m === 'login' ? 'লগইন' : 'একাউন্ট খুলুন';
+  $('aPass').autocomplete = m === 'login' ? 'current-password' : 'new-password'; $('aMsg').className = 'msg';
+}
+function openModal(m){ setMode(m || 'login'); $('modal').classList.add('open'); }
+$('tLogin').onclick = () => setMode('login'); $('tSign').onclick = () => setMode('sign');
+$('aClose').onclick = () => $('modal').classList.remove('open');
+$('authBtn').onclick = () => user ? auth.signOut() : openModal();
+$('adminOut').onclick = () => auth.signOut();
+$('backSite').onclick = () => { location.hash = ''; };
+
+$('af').onsubmit = async e => {
+  e.preventDefault();
+  if (!ready) return show($('aMsg'), 'আগে কোডে Firebase config বসান।', 'err');
+  const phone = $('aPhone').value.replace(/\D/g, ''), pass = $('aPass').value, nm = $('aName').value.trim();
+  if (phone.length < 10) return show($('aMsg'), 'সঠিক মোবাইল নম্বর দিন।', 'err');
+  if (pass.length < 6) return show($('aMsg'), 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।', 'err');
+  if (mode === 'sign' && !nm) return show($('aMsg'), 'আপনার নাম লিখুন।', 'err');
+  $('aGo').disabled = true;
+  try {
+    if (mode === 'sign') {
+      const c = await auth.createUserWithEmailAndPassword(toEmail(phone), pass);
+      await c.user.updateProfile({ displayName: nm });
+    } else await auth.signInWithEmailAndPassword(toEmail(phone), pass);
+    $('modal').classList.remove('open'); $('af').reset();
+  } catch (err) {
+    const m = { 'auth/email-already-in-use': 'এই নম্বর দিয়ে আগেই একাউন্ট আছে, লগইন করুন।',
+      'auth/invalid-credential': 'নম্বর বা পাসওয়ার্ড ভুল।', 'auth/wrong-password': 'পাসওয়ার্ড ভুল।',
+      'auth/user-not-found': 'এই নম্বরে একাউন্ট নেই, নতুন একাউন্ট খুলুন।', 'auth/network-request-failed': 'ইন্টারনেট দেখে আবার চেষ্টা করুন।' };
+    show($('aMsg'), m[err.code] || 'সমস্যা হয়েছে, আবার চেষ্টা করুন।', 'err');
+  }
+  $('aGo').disabled = false;
+};
+
+/* ---------- রাউটিং: #admin ---------- */
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const admin = h === 'admin' || h === 'অ্যাডমিন';
+  $('site').hidden = admin; $('dock').hidden = admin; $('adminView').hidden = !admin;
+  if (unsub) { unsub(); unsub = null; }
+  if (!admin) return;
+  if (!user) return openModal('login');
+  if (!isAdmin()) { $('list').innerHTML = ''; $('count').textContent = ''; const p = document.createElement('p'); p.className = 'glass pad'; p.textContent = 'এই একাউন্টের অ্যাডমিন অনুমতি নেই।'; $('list').appendChild(p); return; }
+  unsub = db.collection('websiteRequests').orderBy('createdAt', 'desc').onSnapshot(renderList, () => { $('list').textContent = 'লোড করা যায়নি।'; });
+}
+window.addEventListener('hashchange', route);
+if (ready) auth.onAuthStateChanged(u => {
+  user = u;
+  $('who').textContent = u ? (u.displayName || 'লগইন করা আছে') + ' (' + u.email.split('@')[0] + ')' : 'লগইন করা নেই';
+  $('authBtn').textContent = u ? 'লগআউট' : 'লগইন';
+  if (u) { if (!$('name').value) $('name').value = u.displayName || ''; if (!$('phone').value) $('phone').value = u.email.split('@')[0]; }
+  route();
+}); else route();
+
+/* ---------- অ্যাডমিন তালিকা (textContent দিয়ে, নিরাপদ) ---------- */
+function el(tag, txt, cls){ const e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; }
+function renderList(snap){
+  const box = $('list'); box.innerHTML = ''; $('count').textContent = '(' + snap.size + ')';
+  if (!snap.size) box.appendChild(el('p', 'এখনো কোনো আবেদন আসেনি।', 'glass pad'));
+  snap.forEach(doc => {
+    const d = doc.data(), c = el('div', '', 'glass req');
+    c.appendChild(el('h3', d.name + ' — ' + d.type));
+    c.appendChild(el('p', '📞 ' + d.phone + (d.email ? '   ✉️ ' + d.email : '')));
+    if (d.createdAt) c.appendChild(el('p', new Date(d.createdAt).toLocaleString('bn-BD')));
+    c.appendChild(el('p', d.description));
+    if (d.refLink) { const a = el('a', d.refLink); a.style.color = 'var(--gold)'; if (/^https?:\/\//.test(d.refLink)) { a.href = d.refLink; a.target = '_blank'; a.rel = 'noopener'; } const p = el('p'); p.appendChild(a); c.appendChild(p); }
+    const th = el('div', '', 'thumbs');
+    (d.images || []).filter(s => s.startsWith('data:image/')).forEach(s => { const i = el('img'); i.src = s; i.style.cssText = 'width:110px;height:110px;object-fit:cover;border-radius:12px'; i.onclick = () => window.open(s); th.appendChild(i); });
+    c.appendChild(th);
+    if (d.audio && d.audio.startsWith('data:audio/')) { const a = el('audio'); a.controls = true; a.src = d.audio; a.style.marginTop = '10px'; c.appendChild(a); }
+    const acts = el('div', '', 'acts'), sel = el('select');
+    [['new', 'নতুন'], ['working', 'কাজ চলছে'], ['done', 'সম্পন্ন']].forEach(([v, t]) => { const o = el('option', t); o.value = v; if (d.status === v) o.selected = true; sel.appendChild(o); });
+    sel.onchange = () => doc.ref.update({ status: sel.value });
+    const del = el('button', 'মুছুন', 'ghost'); del.type = 'button';
+    del.onclick = () => { if (confirm('এই আবেদন মুছে ফেলবেন?')) doc.ref.delete(); };
+    acts.append(sel, del); c.appendChild(acts); box.appendChild(c);
+  });
+}
+
+/* ---------- স্ক্রিনশট ---------- */
+let images = [], audioData = null, mediaRec = null, chunks = [], stopTimer = null;
+$('drop').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  for (const f of e.target.files) { if (images.length >= 3) break; images.push(await compress(f)); }
+  e.target.value = ''; renderThumbs();
+};
+function compress(file){
+  return new Promise(res => {
+    const img = new Image(), r = new FileReader();
+    r.onload = () => { img.src = r.result; };
+    img.onload = () => {
+      const s = Math.min(1, 800 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = img.width * s; c.height = img.height * s;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      res(c.toDataURL('image/jpeg', .55));
+    };
+    r.readAsDataURL(file);
+  });
+}
+function renderThumbs(){
+  $('thumbs').innerHTML = '';
+  images.forEach((src, i) => {
+    const d = el('div', '', 'thumb'), im = el('img'), b = el('button', '✕');
+    im.src = src; b.type = 'button'; b.setAttribute('aria-label', 'মুছুন');
+    b.onclick = () => { images.splice(i, 1); renderThumbs(); };
+    d.append(im, b); $('thumbs').appendChild(d);
+  });
+}
+
+/* ---------- ভয়েস ---------- */
+$('rec').onclick = async () => {
+  if (mediaRec && mediaRec.state === 'recording') { mediaRec.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    chunks = [];
+    mediaRec = new MediaRecorder(stream, { audioBitsPerSecond: 24000 });
+    mediaRec.ondataavailable = e => chunks.push(e.data);
+    mediaRec.onstop = () => {
+      clearTimeout(stopTimer); stream.getTracks().forEach(t => t.stop());
+      const fr = new FileReader();
+      fr.onload = () => { audioData = fr.result; $('player').src = audioData; $('player').hidden = false; $('delAudio').hidden = false; };
+      fr.readAsDataURL(new Blob(chunks, { type: mediaRec.mimeType }));
+      $('rec').classList.remove('on'); $('rec').textContent = '🎙️ আবার রেকর্ড করুন';
+    };
+    mediaRec.start();
+    $('rec').classList.add('on'); $('rec').textContent = '⏹ থামান';
+    stopTimer = setTimeout(() => mediaRec.state === 'recording' && mediaRec.stop(), 60000);
+  } catch { show($('msg'), 'মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন।', 'err'); }
+};
+$('delAudio').onclick = () => { audioData = null; $('player').hidden = true; $('player').removeAttribute('src'); $('delAudio').hidden = true; $('rec').textContent = '🎙️ রেকর্ড শুরু করুন'; };
+
+/* ---------- আবেদন জমা (লগইন লাগবে) ---------- */
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const msg = $('msg');
+  if (!ready) return show(msg, 'আগে কোডে Firebase config বসান।', 'err');
+  if (!user) { show(msg, 'আবেদন পাঠাতে আগে লগইন করুন।', 'err'); return openModal('login'); }
+  if (!$('name').value.trim() || !$('phone').value.trim() || !$('desc').value.trim()) return show(msg, 'নাম, মোবাইল নম্বর ও বিবরণ লিখুন।', 'err');
+  const data = {
+    uid: user.uid, name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(),
+    type: $('type').value, description: $('desc').value.trim(), refLink: $('ref').value.trim(),
+    images, audio: audioData, status: 'new', createdAt: new Date().toISOString()
+  };
+  $('send').disabled = true; $('send').textContent = 'পাঠানো হচ্ছে...';
+  try {
+    await db.collection('websiteRequests').add(data);
+    show(msg, 'আপনার আবেদন পাঠানো হয়েছে। শীঘ্রই আপনার সাথে যোগাযোগ করা হবে।', 'ok');
+    $('f').reset(); images = []; renderThumbs(); $('delAudio').onclick();
+  } catch { show(msg, 'পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন (ছবি/ভয়েস বড় হলে কমিয়ে দিন)।', 'err'); }
+  $('send').disabled = false; $('send').textContent = 'আবেদন পাঠান';
+};
+
+/* ---------- ডক ---------- */
+const links = [...document.querySelectorAll('#dock a')];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('#site section').forEach(s => io.observe(s));
+</script>
+</body>
+                                   </html>
